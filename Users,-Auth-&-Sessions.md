@@ -3,7 +3,7 @@ The initial design called for users to be central to most functions of the websi
 
 The user system is now limited to administration access only. 
 
-___Sam Grant has expressed concern that this might limit our ability to restrict event applications allowing a site guest to spam the database with records. This could be used to damage, limit access or the overall effectiveness of the application. We will attempt to adjust this by using a google captha and the standard CSRF protection.  -- 24th August '18___
+___Sam Grant has expressed concern that this might limit our ability to restrict event applications allowing a site guest to spam the database with records. This could be used to damage, limit access or the overall effectiveness of the application. We will attempt to adjust this by using a google captcha and the standard CSRF protection.  -- 24th August '18___
 
 
 ## Auth & Sessions
