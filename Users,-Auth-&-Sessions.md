@@ -57,4 +57,10 @@ ___Only give admin rights to trusted people.___
 - Views `/resources/view/admin/userManagement.blade.php`
 
 ## Unit/Application Testing:
-__TODO__
+The User model is tested with the UserTest class, using faker generated users created by the UserFactory class. The methods tested are:
+- enable()
+- disable()
+
+The UsersManagementController methods are NOT tested by this class.
+
+To run all tests, execute `./vendor/phpunit/phpunit/phpunit`
