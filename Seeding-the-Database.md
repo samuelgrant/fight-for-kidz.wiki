@@ -1,0 +1,36 @@
+# Database Seeding
+
+Within `database/seeds` there are several classes that can be used to seed sample data into the database, for use when testing the site. Unlike unit tests which use a temporary database held in memory, these classes will insert data into the database defined in the .env file.
+
+## Initial Requirements
+After creating or pulling new seeder classes, the command `composer dump-autoload` needs to be executed before seeder will work correctly. Failure to do this will result in a ReflectionException being thrown. 
+
+## Seeding the Database
+Running the command `php artisan db:seed` will call the run() function within DatabaseSeeder, which in turn will call the run() function in all other seeders.
+
+To run a specific seeder, run the command `php artisan db:seed --class=ExampleSeederName`. This will call the run() function of the seeder class that you have specified.
+
+## UsersTableSeeder
+This seeder creates two user accounts will the following credentials:
+<table>
+ <tr>
+  <th>Name</th>
+  <th>Email</th>
+  <th>Password</th>
+  <th>Active</th>
+ </tr>
+ <tr>
+  <td>Admin</td>
+  <td>admin@example.com</td>
+  <td>123456</td>
+  <td>Yes</td>
+ </tr>
+ <tr>
+  <td>Tester</td>
+  <td>tester@example.com</td>
+  <td>123456</td>
+  <td>No</td>
+ </tr>
+</table>
+
+You may use these accounts when testing basic functions of the site.
