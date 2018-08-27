@@ -6,7 +6,7 @@ Within `database/seeds` there are several classes that can be used to seed sampl
 After creating or pulling new seeder classes, the command `composer dump-autoload` needs to be executed before seeder will work correctly. Failure to do this will result in a ReflectionException being thrown. 
 
 ## Seeding the Database
-Running the command `php artisan db:seed` will call the run() function within DatabaseSeeder, which in turn will call the run() function in all other seeders.
+Running the command `php artisan db:seed` will call the run() function within DatabaseSeeder, which in turn will call the run() function in all other seeders. You can also command artisan to seed the database after a migration, for example `php artisan migrate:refresh --seed` will firstly roll back all migrations, then migrate all migrations, then run the database seeder.
 
 To run a specific seeder, run the command `php artisan db:seed --class=ExampleSeederName`. This will call the run() function of the seeder class that you have specified.
 
@@ -34,3 +34,4 @@ This seeder creates two user accounts having the following credentials:
 </table>
 
 You may use these accounts when testing basic functions of the site.
+
