@@ -11,7 +11,7 @@ Running the command `php artisan db:seed` will call the run() function within Da
 To run a specific seeder, run the command `php artisan db:seed --class=ExampleSeederName`. This will call the run() function of the seeder class that you have specified.
 
 ## UsersTableSeeder
-This seeder creates two user accounts will the following credentials:
+This seeder creates two user accounts having the following credentials:
 <table>
  <tr>
   <th>Name</th>
