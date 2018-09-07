@@ -1,4 +1,4 @@
-Please add any third party libraries etc to this list, as well as which licence it is license. This is potentially important for licensing reasons for our application.
+Please add any third party libraries etc to this list, as well as which licence it is licensed under (e.g. MIT). This is important for licensing our application.
 
 ### Third party references:
 -
