@@ -35,3 +35,6 @@ This seeder creates two user accounts having the following credentials:
 
 You may use these accounts when testing basic functions of the site.
 
+## Potential Errors
+Before seeding the database, all id auto increments need to be reset. You cannot simply delete all records in a table and then re-seed. This is because certain foreign key references are hard-coded into the seeder. In other words, run migrate:refresh --seed to drop tables and thus reset auto increments before seeding.
+
