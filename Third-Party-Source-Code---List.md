@@ -1,4 +1,5 @@
 Please add any third party libraries etc to this list, as well as which licence it is licensed under (e.g. MIT). This is important for licensing our application.
 
 ### Third party references:
--
+- [albertcht/invisible-recaptcha](https://github.com/albertcht/invisible-recaptcha) - MIT
+- [laravelcollective/html](https://github.com/LaravelCollective/html) - MIT
