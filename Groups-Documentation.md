@@ -20,6 +20,8 @@ The groupable trait brings the following features to any $groupable object:
 ## Adding to a group
 To add a groupable object to a group, retrieve the object, then call the addToGroup() function and pass it the id of the group.
 
+If the groupable is already a member of this group, it will not be added again.
+
 ## Removing from a group.
 To remove a groupable object from a group, retrieve the object, then call the removeFromGroup() function and pass it the id of the group.
 
@@ -50,5 +52,8 @@ foreach($group->recipients() as $recipient){
 ```
 The 'role' value is hardcoded (admin, subscriber, sponsor, applicant) for all groupables except contacts. The contacts 'role' defaults to 'Custom Contact', however the admins could define whatever role they like for custom contacts (e.g. "Red Team Manager" or "Blue Trainer").
 
+**New feature added 9/9/18**
 
-For assistance, contact Sam J
+The recipients() method now takes an optional parameter, $removeDuplicates. This defaults to true, in which case duplicate email addresses will automatically be filtered from the returned array. If the calling code sets $removeDuplicates to false, duplicates will not be filtered.
+
+For further assistance, contact Sam J
