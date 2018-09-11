@@ -3,3 +3,4 @@ Please add any third party libraries etc to this list, as well as which licence 
 ### Third party references:
 - [albertcht/invisible-recaptcha](https://github.com/albertcht/invisible-recaptcha) - MIT
 - [laravelcollective/html](https://github.com/LaravelCollective/html) - MIT
+- [Datatables - JQuery Plugin](https://datatables.net/)- MIT
