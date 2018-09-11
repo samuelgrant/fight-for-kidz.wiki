@@ -1,3 +1,20 @@
+# Group Managment System
+The group system is a way for administrators to sort and email contacts. 
+
+## Types of Groups
+- System Groups - Membership is defined by the application
+  - Administrators. Currently anyone whose account is activated will be put in this group. Anyone who is deactivated should lose access to this group. The administrator's group can be used by the system to send notifications that require their attention.
+  - Subscribers. This is populated by the system when someone fills out the "Subscribe" form. Currently there is no way to remove someone from this group. Later on when emails are completed subscribers will be able to remove themselves from this group.
+
+- Custom Groups - These groups can be defined by Administrators. They can be given a name, avatar and have members manually added or removed.
+
+### Creating Groups
+Administrators can create groups on the [Group Management](http://f4k.localhost/a/group-management) page. When editing or creating a custom group the administrator can set a group icon. If they do not do this, the icon will be the default system icon. There is a `custom_icon` boolean that is set during this process. In the blade a turnery operator determines if the group icon or default icon is displayed. **At this time, icons are meaningless, but they allow groups to be more easily recognised by administrators.**
+
+Group Membership is programmatically handled by the *Groupable* trait. For more information see the documentation below. 
+
+***
+
 # Groupables
 The trait 'Groupable' is added to all classes that are to be added to groups. Currently, this includes:
 - Users
