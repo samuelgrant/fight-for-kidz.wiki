@@ -1,5 +1,4 @@
-# Group Managment System
-The group system is a way for administrators to sort and email contacts. 
+**The group system is a way for administrators to sort and email contacts. **
 
 ## Types of Groups
 - System Groups - Membership is defined by the application
