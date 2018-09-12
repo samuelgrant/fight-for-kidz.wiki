@@ -39,7 +39,7 @@ To add a groupable object to a group, retrieve the object, then call the addToGr
 If the groupable is already a member of this group, it will not be added again.
 
 ## Removing from a group.
-To remove a groupable object from a group, retrieve the object, then call the removeFromGroup() function and pass it the id of the group.
+To remove a groupable object from a group, retrieve the object, then call the removeFromGroup() function and pass it the id of the group. If the groupable being removed is a 'Contact' type, the application will delete this Contact from the database if it is no longer a member of any groups.
 
 ## Viewing a Groupables memberships
 To see which groups a groupable belongs to, use `$groupable->groups`.
