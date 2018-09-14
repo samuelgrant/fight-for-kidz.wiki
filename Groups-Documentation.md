@@ -10,6 +10,15 @@
 ### Creating Groups
 Administrators can create groups on the [Group Management](http://f4k.localhost/a/group-management) page. When editing or creating a custom group the administrator can set a group icon. If they do not do this, the icon will be the default system icon. There is a `custom_icon` boolean that is set during this process. In the blade a turnery operator determines if the group icon or default icon is displayed. **At this time, icons are meaningless, but they allow groups to be more easily recognised by administrators.**
 
+### Refreshing Group Icons in Storage
+The default group icon, '0.png', is stored within `/storage/app/private/images`, and changes to this image are tracked with Git.
+
+To clear all custom icons from within the public storage directory, execute the command `php artisan image:purge`. If you wish to reset the default group icon, enter 'Y' at the prompt. 
+
+If you want to refresh default icons whilst leaving custom icons in place, execute the command `php artisan image:default`.
+
+***
+
 Group Membership is programmatically handled by the *Groupable* trait. For more information see the documentation below. 
 
 ***
