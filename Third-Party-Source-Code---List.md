@@ -4,3 +4,4 @@ Please add any third party libraries etc to this list, as well as which licence 
 - [albertcht/invisible-recaptcha](https://github.com/albertcht/invisible-recaptcha) - MIT
 - [laravelcollective/html](https://github.com/LaravelCollective/html) - MIT
 - [Datatables - JQuery Plugin](https://datatables.net/)- MIT
+- [alexpechkarev/google-maps](https://github.com/alexpechkarev/google-maps) - MIT
