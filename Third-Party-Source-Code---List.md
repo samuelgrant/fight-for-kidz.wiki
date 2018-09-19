@@ -5,3 +5,5 @@ Please add any third party libraries etc to this list, as well as which licence 
 - [laravelcollective/html](https://github.com/LaravelCollective/html) - MIT
 - [Datatables - JQuery Plugin](https://datatables.net/)- MIT
 - [alexpechkarev/google-maps](https://github.com/alexpechkarev/google-maps) - MIT
+- [kenwheeler/slick](https://github.com/kenwheeler/slick) - MIT
+- [stil/gd-text](https://github.com/stil/gd-text) - not sure
