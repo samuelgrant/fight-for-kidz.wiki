@@ -7,3 +7,4 @@ Please add any third party libraries etc to this list, as well as which licence 
 - [alexpechkarev/google-maps](https://github.com/alexpechkarev/google-maps) - MIT
 - [kenwheeler/slick](https://github.com/kenwheeler/slick) - MIT
 - [stil/gd-text](https://github.com/stil/gd-text) - not sure
+- [maatwebsite/excel](https://github.com/Maatwebsite/Laravel-Excel) - MIT
