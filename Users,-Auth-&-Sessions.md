@@ -31,17 +31,21 @@ From left to right:
 
 - Name
 - Email (mailto link)
-- Account status (Active/Inactive - Can the user access the admin pages)
+- Account status (Active/Inactive/New - Can the user access the admin pages - New if user is yet to set their password)
 - Updated Timestamp - An easy way to see when the account was last updated.
 - Activate/Deactivate - Toggle the account
-- Delete Account 
+- Delete Account - soft deletes with the ability to restore
+
+### New User Creation
+An user is able to create new users using the 'Add User' button on the user management page. Visitors to the site are not able to make their own accounts, for security reasons.
+
+This leads to a form where the name and email of the new user is created. The password is initially set to a random string, and will need to be reset prior to the new user logging in. When the new user form is submitted, and email is sent to the supplied email address, prompting the new user to reset their password. The link will expire after 24 hours, beyond which time the user will have to request another via the 'forgot my password' link. Until the new user has set a password, their account will show as a 'New Account' in the user management table.
 
 
 ### Limitations
 - Any admin can disable or delete the account of any other admin
-- Any admin can enable the account of any user.
+- Any admin can enable or restore the account of any other admin.
 - Admins cannot disable or delete their own accounts.
-- Deleted accounts cannot be undeleted using a GUI. However they can be re-enabled by setting the `deleted_at` field in the database to null.
 
 ___Only give admin rights to trusted people.___
 
