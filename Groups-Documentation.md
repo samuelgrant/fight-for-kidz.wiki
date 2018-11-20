@@ -2,10 +2,13 @@
 
 ## Types of Groups
 - System Groups - Membership is defined by the application
-  - Administrators. Currently anyone whose account is activated will be put in this group. Anyone who is deactivated should lose access to this group. The administrator's group can be used by the system to send notifications that require their attention.
-  - Subscribers. This is populated by the system when someone fills out the "Subscribe" form. Currently there is no way to remove someone from this group. Later on when emails are completed subscribers will be able to remove themselves from this group.
+  - All Contacts - All contacts in the system, including admins, applicants from all years(with duplicates if someone has applied for more than one year), sponsors and custom contacts.
+  - Admins - all registered users on the site. These will only be admins.
+  - Sponsors - all sponsors entered into the system.
+  - Other contacts - user created contacts
+  - Subscribers - all people who have signed up for updates. Subscribers do not appear on the 'All Contacts' list.
 
-- Custom Groups - These groups can be defined by Administrators. They can be given a name, avatar and have members manually added or removed.
+- Custom Groups - These groups can be defined by admins. They can be given a name, avatar and have members manually added or removed.
 
 ### Creating Groups
 Administrators can create groups on the [Group Management](http://f4k.localhost/a/group-management) page. When editing or creating a custom group the administrator can set a group icon. If they do not do this, the icon will be the default system icon. There is a `custom_icon` boolean that is set during this process. In the blade a turnery operator determines if the group icon or default icon is displayed. **At this time, icons are meaningless, but they allow groups to be more easily recognised by administrators.**
@@ -58,10 +61,11 @@ foreach($groupable->groups as $group){
 # Groups
 ## Retrieving all members of a group
 To retrieve all members of a group, call the recipients() function. This function returns an array of associative arrays.
-Each associative array has three keys:
+Each associative array has four keys:
 - 'name'
 - 'email'
 - 'role'
+- 'phone'
 
 Example usage:
 ```
@@ -69,9 +73,12 @@ foreach($group->recipients() as $recipient){
    $name = $recipient['name'];
    $email = $recipient['email'];
    $role = $recipient['role'];
+   $phone = $recipient['phone'];
 }
 ```
-The 'role' value is hardcoded (admin, subscriber, sponsor, applicant) for all groupables except contacts. The contacts 'role' defaults to 'Custom Contact', however the admins could define whatever role they like for custom contacts (e.g. "Red Team Manager" or "Blue Trainer").
+The 'role' value is hardcoded (admin, subscriber, sponsor, applicant) for all groupables except contacts. The contacts 'role' defaults to 'Custom Contact'.
+
+Note: The 'phone' field will be set to null for admins and subscribers.
 
 **New feature added 9/9/18**
 
