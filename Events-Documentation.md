@@ -54,8 +54,18 @@ In a future update, it is hoped that sponsors can be added to the event from thi
 ### Bouts
 From this tab, the admins can create/remove bouts, assign bout sponsors, assign fighters and record the winner and a URL linking to the video of the fight. **Winner and fight video functionality is yet to be implemented**
 
+A bout will only show on the public page if both a red and blue fighter have been selected. A warning message will alert the admins of any bouts that fail to meet this requirement.
 
+Bout visibility on the public page can also be toggled from this tab.
 
+### Contenders 
+From this tab, the admins can view all contenders that have been selected for the event. They are able to edit details for the contenders public bio, as well as the contenders stats, bio video, donation link and profile picture.
+
+### Applicants
+From this tab, the admins can view all applicants and place them onto teams. They are able to sort and search through the data, and can also download all applicant data in the form of a spreadsheet. **Currently the data exported to spreadsheet is limited to key data.**
+
+### Auction
+From this tab the admins can manage the auction items that have been added to the event.
 
 
 
