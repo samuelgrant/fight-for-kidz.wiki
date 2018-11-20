@@ -1,7 +1,7 @@
 **The group system is a way for administrators to sort and email contacts.**
 
 ## Types of Groups
-- System Groups - Membership is defined by the application
+- System Groups - not actual group objects, they are determined by using Eloquent queries retrieving records from the database.
   - All Contacts - All contacts in the system, including admins, applicants from all years(with duplicates if someone has applied for more than one year), sponsors and custom contacts.
   - Admins - all registered users on the site. These will only be admins.
   - Sponsors - all sponsors entered into the system.
