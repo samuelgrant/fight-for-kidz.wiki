@@ -8,3 +8,4 @@ Please add any third party libraries etc to this list, as well as which licence 
 - [kenwheeler/slick](https://github.com/kenwheeler/slick) - MIT
 - [stil/gd-text](https://github.com/stil/gd-text) - not sure
 - [maatwebsite/excel](https://github.com/Maatwebsite/Laravel-Excel) - MIT
+- [fSelect](https://github.com/mgibbs189/fSelect) - MIT (used for multi select box on mail sending)
