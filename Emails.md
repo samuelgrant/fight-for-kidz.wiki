@@ -4,9 +4,15 @@
 This application has several core functions that make use of emails. Emails can be sent via an SMTP or API driver. For information on setting up a development testing mail environment [Click Here](https://github.com/samuelgrant/fight4kidz/wiki/_new#testing-email-environment).
 
 Current functions that use emails:
-- N/A
+- Create new admin account
+- Disable/enable admin account
+- Password reset request
+- Password reset notification
+- Sending emails to groups
 
 The email system can be difficult to produce as global spam filters may flag emails as spam if certain conditions aren't met. For more information view: [https://serverfault.com/a/48439](https://serverfault.com/a/48439). 
+
+To reduce the spam index on bulk emails, text only versions of the email are sent along with the html version. The html content is converted to text using the Html2Text library. See the [third party code wiki page](https://github.com/samuelgrant/fight-for-kidz/wiki/Third-Party-Source-Code---List) for a link to this library on Github.
 
 ## Testing Email Environment
 [Mailtrap.io](https://mailtrap.io) is a free service that allows you to send test emails via a variety of ways including API and SMTP drivers. This is the best way to test your emails as it allows you to send emails to real (or fake) email addresses that will never be sent. Instead the emails go to a dashboard on your account, so you can see what they would look like. 
@@ -48,6 +54,17 @@ In order to use the CKeditor script, the .js files need to be published to the p
 `php artisan vendor:publish --tag=ckeditor`
 
 Currently, all rich text inputs are being sanitized by Purifier, meaning that malicious scripts entered in the editor should be prevented from executing. The risk from such attacks is low at any rate, as only trusted persons should be granted access to the admin dashboard.
+
+### Attachments
+The user is able to attach multiple files to emails to groups. The file types are limited to the following:
+doc,docx,bmp,gif,jpg,jpeg,png,pdf,rtf,xls,xlsx,txt
+
+This list can be configured in the mail controller's 'sendMail()' method.
+
+In order to log email jobs in the database, any attached files have to be stored on disk temporarily (otherwise we would have to serialize the files and store in the database, which throws an exception). These files are stored in `/storage/app/private/temp/`. 
+
+To prevent buildup of these files, a QueueServiceProvider has been created. After each queue worker completes a job, the code in this provider checks whether there are any jobs remaining. When there are no jobs remaining, all files in the temp directory are deleted.
+
 
 ## Creating an Email
 See Laravel [official documentation](https://laravel.com/docs/5.6/mail) for create and sending mail.
