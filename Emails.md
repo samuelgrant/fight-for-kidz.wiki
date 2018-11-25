@@ -28,21 +28,29 @@ MAIL_ENCRYPTION=tls
 ```
 _Use quotes around the username and password._
 
+### Setting up for background sending
+To prevent the application timing out and/or blocking the UI, it is very important to have mail sending in the background.
+
+To do this, please set your .env file as follows:
+
+`QUEUE_DRIVER=database`
+
+This will set the queue system to record queued jobs in the database. Ensure that your database has the 'jobs' and 'failed-jobs' tables, and if not, migrate your database to add them.
+
+Now, when you send mail to groups, one job will be recorded to the database for each email. In order to actually execute these jobs, you will need to start some worker processes. In development, this can be achieved by opening multiple bash terminals, and running `php artisan queue:work` in each of them. This will cause them to start listening for jobs. Whenever jobs are added to the database, these workers will start executing them. They will continue listening until they are stopped with `CTRL + c`. 
+
+NOTE: Currently, only bulk emails are sent via the queue. One off emails (eg. account created, password reset, account disabled, etc) are sent immediately. This results in a delay of a few seconds whenever the user clicks a button that results in one of these emails being sent (eg 'deactivate account' on user mgmt). They could be sent via queue in future to reduce this delay.
+
+### Setting up rich text editing
+
+In order to use the CKeditor script, the .js files need to be published to the public folder. As there is a large number of files, they have not been tracked on git. This means you will need to run the following command to publish them:
+
+`php artisan vendor:publish --tag=ckeditor`
+
+Currently, all rich text inputs are being sanitized by Purifier, meaning that malicious scripts entered in the editor should be prevented from executing. The risk from such attacks is low at any rate, as only trusted persons should be granted access to the admin dashboard.
+
 ## Creating an Email
-
-### Model SendMail method
-//Todo
-### Mailables
-//Todo
-
-#### Views
-//Todo
-
-#### Raw Text
-//Todo
-
-#### Markup
-//Todo
+See Laravel [official documentation](https://laravel.com/docs/5.6/mail) for create and sending mail.
 
 ---
 
