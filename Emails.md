@@ -43,7 +43,7 @@ To do this, please set your .env file as follows:
 
 This will set the queue system to record queued jobs in the database. Ensure that your database has the 'jobs' and 'failed-jobs' tables, and if not, migrate your database to add them.
 
-Now, when you send mail to groups, one job will be recorded to the database for each email. In order to actually execute these jobs, you will need to start some worker processes. In development, this can be achieved by opening multiple bash terminals, and running `php artisan queue:work` in each of them. This will cause them to start listening for jobs. Whenever jobs are added to the database, these workers will start executing them. They will continue listening until they are stopped with `CTRL + c`. 
+Now, when you send mail to groups, one job will be recorded to the database for each email. In order to actually execute these jobs, you will need to start some worker processes. In development, this can be achieved by opening multiple bash terminals, and running `php artisan queue:work` in each of them. This will cause them to start listening for jobs. Whenever jobs are added to the database, these workers will start executing them. They will continue listening until they are stopped with `CTRL + c`. In production [Supervisor](http://supervisord.org/) could be used to ensure that these listeners are running, and restarted if they fail/break.
 
 NOTE: Currently, only bulk emails are sent via the queue. One off emails (eg. account created, password reset, account disabled, etc) are sent immediately. This results in a delay of a few seconds whenever the user clicks a button that results in one of these emails being sent (eg 'deactivate account' on user mgmt). They could be sent via queue in future to reduce this delay.
 
@@ -70,5 +70,15 @@ To prevent buildup of these files, a QueueServiceProvider has been created. Afte
 See Laravel [official documentation](https://laravel.com/docs/5.6/mail) for create and sending mail.
 
 ---
+
+## Limitations
+
+- Validation on mail form need to be completed for front end so that the user doesn't lose their work on a failed back-end validation.
+- User cannot select individual contacts to send emails to. They will need to add these individuals to a custom group and then email the custom group.
+- No record of sent emails (we could perhaps set it to send a copy of each email to the logged in user, or to a fixed email address)
+- Attachments must all be selected at the same time, cannot add / remove individual attachments
+- File upload limit currently 2MB, will need to increase for production.
+- Database queue driver is not the best way of sending emails, most people recommend a third party service such as Mailchimp or Sendgrid. These will add $20 -$30 cost per month however.
+- Uncertain as to how well this will work on the actual mail server without having tested it.
 
 Unit/Feature Tests: `tests/Feature/MailTest.php`
