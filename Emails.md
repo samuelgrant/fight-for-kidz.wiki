@@ -59,7 +59,7 @@ Currently, all rich text inputs are being sanitized by Purifier, meaning that ma
 The user is able to attach multiple files to emails to groups. The file types are limited to the following:
 doc,docx,bmp,gif,jpg,jpeg,png,pdf,rtf,xls,xlsx,txt
 
-This list can be configured in the mail controller's 'sendMail()' method.
+This list can be configured in the mail controller's 'sendMail()' method, for back end validation. Front end validation is to be completed.
 
 In order to log email jobs in the database, any attached files have to be stored on disk temporarily (otherwise we would have to serialize the files and store in the database, which throws an exception). These files are stored in `/storage/app/private/temp/`. 
 
