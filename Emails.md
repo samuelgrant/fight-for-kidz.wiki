@@ -34,6 +34,13 @@ MAIL_ENCRYPTION=tls
 ```
 _Use quotes around the username and password._
 
+### Setting up global _from_ address and name
+The global from address and name are configured in the .env file. A suggested configuration is shown below..
+```
+MAIL_FROM_ADDRESS="noreply@fightforkidz.co.nz"
+MAIL_FROM_NAME="Fight for Kidz"
+```
+
 ### Setting up for background sending
 To prevent the application timing out and/or blocking the UI, it is very important to have mail sending in the background.
 
