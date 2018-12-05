@@ -9,6 +9,7 @@ Current functions that use emails:
 - Password reset request
 - Password reset notification
 - Sending emails to groups
+- Submitting contact forms (one email to sender, one to admin)
 
 The email system can be difficult to produce as global spam filters may flag emails as spam if certain conditions aren't met. For more information view: [https://serverfault.com/a/48439](https://serverfault.com/a/48439). 
 
@@ -40,6 +41,14 @@ The global from address and name are configured in the .env file. A suggested co
 MAIL_FROM_ADDRESS="noreply@fightforkidz.co.nz"
 MAIL_FROM_NAME="Fight for Kidz"
 ```
+
+### Setting up admin email
+The ADMIN_EMAIL in the .env file is set to the email address that should receive notifications from the system. These notifications are currently limited to whenever a contact form enquiry has been received.
+A suggested configuration is shown below..
+```
+ADMIN_EMAIL="admin@fightforkidz.co.nz"
+```
+In the future, additional notifications could be added, such as weekly/monthly summaries of applications received, website visitor counts, etc.
 
 ### Setting up for background sending
 To prevent the application timing out and/or blocking the UI, it is very important to have mail sending in the background.
