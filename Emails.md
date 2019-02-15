@@ -59,9 +59,20 @@ To do this, please set your .env file as follows:
 
 This will set the queue system to record queued jobs in the database. Ensure that your database has the 'jobs' and 'failed-jobs' tables, and if not, migrate your database to add them.
 
-Now, when you send mail to groups, one job will be recorded to the database for each email. In order to actually execute these jobs, you will need to start some worker processes. In development, this can be achieved by opening multiple bash terminals, and running `php artisan queue:work` in each of them. This will cause them to start listening for jobs. Whenever jobs are added to the database, these workers will start executing them. They will continue listening until they are stopped with `CTRL + c`. In production [Supervisor](http://supervisord.org/) could be used to ensure that these listeners are running, and restarted if they fail/break.
+In order to execute the jobs in the queue, run the `php artisan queue:work` command. The worker daemon will execute all jobs in the queue, and then listen for any new ones.
 
-NOTE: Currently, only bulk emails are sent via the queue. One off emails (eg. account created, password reset, account disabled, etc) are sent immediately. This results in a delay of a few seconds whenever the user clicks a button that results in one of these emails being sent (eg 'deactivate account' on user mgmt). They could be sent via queue in future to reduce this delay.
+On the production (shared) server, a cron job has been set to run the Laravel scheduler.
+`/path/to/php -d register_argc_argv=1  /path/to/artisan schedule:run >> /dev/null 2>&1`
+
+It is important to include the `register_argc_argv=1` as the command will fail if this is not included.
+
+Laravel scheduler has been configured to run the `php artisan queue:work --tries=3 --sansdaemon` command every minute. This configuration can be observed in the app/Console/Kernel.php file:
+` $schedule->command('queue:work --sansdaemon --tries=3')->everyMinute();`
+
+The `--sansdaemon` option is provided by [orbogenius/sansdaemon](https://github.com/orobogenius/sansdaemon), and means that the worker will exit after executing all jobs, rather than listening for new ones. This prevents worker processes from accumulating and reaching the process limit set by the hosting platform.
+
+By including `--tries=3` in the command, any jobs that are continually failing will be put into the failed jobs table. There are currently no provision made for reattempting to send these emails.
+
 
 ### Setting up rich text editing
 
@@ -94,7 +105,5 @@ See Laravel [official documentation](https://laravel.com/docs/5.6/mail) for crea
 - No record of sent emails (we could perhaps set it to send a copy of each email to the logged in user, or to a fixed email address)
 - Attachments must all be selected at the same time, cannot add / remove individual attachments
 - File upload limit currently 2MB, will need to increase for production.
-- Database queue driver is not the best way of sending emails, most people recommend a third party service such as Mailchimp or Sendgrid. These will add $20 -$30 cost per month however.
-- Uncertain as to how well this will work on the actual mail server without having tested it.
 
 Unit/Feature Tests: `tests/Feature/MailTest.php`
