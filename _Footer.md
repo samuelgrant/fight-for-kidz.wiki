@@ -1,1 +1,0 @@
-![Fight for KIdz](https://i.imgur.com/nDxz8KI.png)
